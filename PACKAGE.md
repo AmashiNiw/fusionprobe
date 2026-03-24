@@ -4,6 +4,30 @@ FusionProbe measures how much a trained model relies on each input. It shuffles
 one input at a time, reruns the model and measures the change in accuracy or
 mean absolute error. It also tests what happens when an input is missing.
 
+Install with `python -m pip install fusionprobe` on Python 3.10 or newer.
+
+## Breast cancer subtype classification
+
+A ridge classifier using mRNA and miRNA classified 66 of 70 held-out samples
+correctly. Shuffling mRNA across all samples cost 49.24 percentage points.
+Shuffling only within each subtype preserved the link between expression and
+subtype, and accuracy rose by 3.60 points on average.
+
+![Accuracy drop for global and within-subtype RNA shuffles](https://raw.githubusercontent.com/AmashiNiw/fusionprobe/main/tcga.png)
+
+The model relied on mRNA. The global shuffle alone cannot tell us whether
+it relied on pairing both assays from the same patient.
+[Reproduce the TCGA analysis](https://github.com/AmashiNiw/fusionprobe#breast-cancer-subtype-classification).
+
+## Smartphone activity recognition
+
+Training without the gyroscope gave 89.68% accuracy. Replacing a missing
+gyroscope with mean values at inference gave 82.15%.
+
+![Activity accuracy for four gyroscope conditions](https://raw.githubusercontent.com/AmashiNiw/fusionprobe/main/activity.png)
+
+[Reproduce the UCI HAR analysis](https://github.com/AmashiNiw/fusionprobe#smartphone-activity-recognition).
+
 ## Example
 
 This classifier accepts two inputs but reads only the first. A reliance check

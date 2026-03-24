@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,9 +7,15 @@ name = "fusionprobe"
 version = "0.2.0"
 description = "Test modality reliance across multimodal model checkpoints"
 readme = "PACKAGE.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "Amashi Niwarthana"}]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Repository = "https://github.com/AmashiNiw/fusionprobe"
+Issues = "https://github.com/AmashiNiw/fusionprobe/issues"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7"]

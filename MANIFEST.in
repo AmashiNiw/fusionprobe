@@ -1,0 +1,2 @@
+include README.md activity*.png tcga*.png
+recursive-include examples *.py
