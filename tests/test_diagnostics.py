@@ -1,3 +1,7 @@
+import csv
+import json
+import re
+
 import numpy as np
 import pytest
 
@@ -125,6 +129,44 @@ def test_comparison_validation():
     ]:
         with pytest.raises(ValueError):
             fp.compare(run(), other)
+
+
+def test_exports(tmp_path):
+    ids = ["</script><img>", "=1+1", *range(38)]
+    options = {
+        "sample_ids": ids,
+        "scores": "probabilities",
+        "dropout": True,
+        "pairwise": True,
+    }
+    before = run(**options)
+    after = run(**options, strata=y)
+    change = fp.compare(before, after)
+    path = tmp_path / "out"
+    change.to_json(path)
+    content = json.loads(path.read_text())
+    assert content["before"]["interactions"][0]["first"] == "image"
+    assert content["changes"]["image"] < 0
+    for table, count in [
+        ("summary", 4),
+        ("curves", 20),
+        ("samples", 160),
+        ("interactions", 2),
+    ]:
+        change.to_csv(path, table=table)
+        rows = list(csv.DictReader(path.read_text().splitlines()))
+        assert len(rows) == count
+        if table == "samples":
+            assert rows[1]["sample_id"] == "'=1+1"
+    with pytest.raises(ValueError):
+        run().to_csv(path, table="curves")
+    change.to_html(path)
+    page = path.read_text(encoding="utf-8")
+    assert "</script><img>" not in page
+    assert "<svg" in page and "Confidence shift" in page
+    observations = json.loads(re.search('id="observations">(.*?)</script>', page)[1])
+    assert observations["ids"][0] == ids[0]
+    assert len(observations["sets"]) == 2
 
 
 def test_saturated_auroc():
