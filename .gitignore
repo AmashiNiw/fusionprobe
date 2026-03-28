@@ -11,3 +11,12 @@ comparison.png
 activity.html
 tcga-*.html
 breast.rda
+/sensors.html
+/standard.html
+/dropout.html
+/standard.csv
+/dropout.csv
+/sensors.csv
+/standard.json
+/dropout.json
+/sensors.json
