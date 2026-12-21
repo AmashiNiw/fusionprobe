@@ -21,8 +21,31 @@ class Sample:
     confidence_shift: float | None
 
 
+class Exports:
+    def to_html(self, path, *, note=""):
+        """Save an interactive, standalone report."""
+        from .html import render
+
+        Path(path).write_text(render(self, note), encoding="utf-8")
+
+    def to_json(self, path):
+        import json
+
+        from .export import payload
+
+        Path(path).write_text(
+            json.dumps(payload(self), allow_nan=False, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    def to_csv(self, path, *, table="summary"):
+        from .export import csv_table
+
+        csv_table(self, path, table)
+
+
 @dataclass
-class Report:
+class Report(Exports):
     task: str
     samples: int
     baseline: float
@@ -81,12 +104,6 @@ class Report:
             lines.append(f"{first} + {second}: excess joint penalty {effect:+.4f}")
         return "\n".join(lines)
 
-    def to_html(self, path, *, note=""):
-        """Save an offline audit with optional experiment context."""
-        from .html import render
-
-        Path(path).write_text(render(self, note), encoding="utf-8")
-
     def plot(self):
         return _plot(self)
 
@@ -124,7 +141,7 @@ def _plot(before, after=None):
 
 
 @dataclass
-class Comparison:
+class Comparison(Exports):
     before: Report
     after: Report
 
