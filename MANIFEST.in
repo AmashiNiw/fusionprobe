@@ -1,2 +1,2 @@
-include README.md activity*.png tcga*.png
+include README.md activity*.png tcga*.png sensors*.png
 recursive-include examples *.py

@@ -13,7 +13,7 @@ URL = "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+
 DIGEST = "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
 
 
-def dataset():
+def archive_bytes():
     cache = Path("har.zip")
     data = cache.read_bytes() if cache.exists() else urlopen(URL, timeout=120).read()
     if sha256(data).hexdigest() != DIGEST:
@@ -22,7 +22,11 @@ def dataset():
         cache.write_bytes(data)
     with ZipFile(BytesIO(data)) as outer:
         inner = outer.read("UCI HAR Dataset.zip")
-    with ZipFile(BytesIO(inner)) as archive:
+    return inner
+
+
+def dataset():
+    with ZipFile(BytesIO(archive_bytes())) as archive:
         def read(name):
             return BytesIO(archive.read("UCI HAR Dataset/" + name + ".txt"))
 
